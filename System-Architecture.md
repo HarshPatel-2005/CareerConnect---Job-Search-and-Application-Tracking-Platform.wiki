@@ -62,3 +62,10 @@ CareerConnect/
 ├── eslint.config.mjs           # ESLint static analysis configuration
 ├── playwright.config.js        # Playwright E2E test configuration
 └── package.json                # Node.js dependencies and npm scripts
+```
+
+## Security & CI/CD Safeguards
+
+- **Password Security**: Passwords are never stored in plain text, all credentials are salted and hashed using `bcrypt` prior to databases insertion.
+- **Route Protection**: Protected endpoints validate JWT expiration and payload integrity before executing controller logic.
+- **Continuous Integration**: Every pull request triggers a GitHub Actions workflow that spins up the test environment, runs ESLint static analysis and the full Jest/Supertest suite.
