@@ -2,8 +2,6 @@
 
 CareerConnect follows a **client-server layered architecture** built around a RESTful Node.js/Express backend, a containerized MySQL relational database, a modular HTML/CSS/JavaScript frontend, and a containerized Generative AI service for resume analysis.
 
----
-
 ## Technology Stack
 
 | Layer | Technologies | Role |
@@ -15,8 +13,6 @@ CareerConnect follows a **client-server layered architecture** built around a RE
 | **Generative AI** | Ollama (Dockerized) running `qwen 2.5:3B-instruct`| Automated resume parsing, skill extraction, and resume/profile optimization feedback. |
 | **Testing & CI/CD** | Jest, Supertest, ESLint, GitHub Actions | Automated unit/integration testing, static code linting, and PR merge gating. |
 
----
-
 ## High-Level System Flow
 
 1. **Client Layer (`src/public`):** Renders role-specific dashboards (Job Seeker vs. Recruiter). Stores the authenticated JWT locally and attaches it via the `Authorization: Bearer <token>` header on protected API requests.
@@ -25,8 +21,6 @@ CareerConnect follows a **client-server layered architecture** built around a RE
    * **Controllers & Services:** Handle input validation, file storage for uploaded resumes, database queries, AI services, and notification triggers.
 3. **Persistence Layer (`db/`):** A Docker-managed MySQL instance initialized via SQL schemas in `db/`, enforcing foreign-key integrity across users, jobs, applications, and company-follow relationships.
 4. **AI Processing Pipeline:** When a user requests an AI Resume Review, the backend extracts text from the stored resume file and sends a structured prompt to the ollama container, returning categorized improvement suggestions or extracted skills and experience.
-
----
 
 ## Repository Layout
 
