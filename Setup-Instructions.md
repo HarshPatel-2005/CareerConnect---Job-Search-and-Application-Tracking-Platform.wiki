@@ -2,16 +2,12 @@
 
 Follow these steps to run **CareerConnect** locally for development or testing.
 
----
-
 ## Prerequisites
 
 Ensure the following tools are installed on your machine and updated to their latest versions:
 - **Git**
 - **Node.js** and **npm**
 - **Docker & Docker Compose** (Docker Desktop on Windows/macOS, or Docker Engine + Compose plugin on Linux)
-
----
 
 ## 1. Clone the Repository
 
@@ -46,7 +42,7 @@ Start both the Dockerized MySQL database and the Node.js/Express server simultan
 npm run dev
 ```
 
-- Once the containers and server intitialize, open your browser and navigate to: `http://localhost:3000`
+- Once the containers and server initialize, open your browser and navigate to: `http://localhost:3000`
 - To stop the application, press `Ctrl+C` in your terminal and run `docker compose down` if you also wish to stop the database and AI containers.
 
 ## 5. Running the Automated Test Suite
